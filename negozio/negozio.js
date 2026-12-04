@@ -157,17 +157,29 @@ var SPEDIZIONE = 900, SOGLIA_GRATIS = 6000;
     return;
   }
   // Greta, 15/11: lo shop dei pezzi chiude il 10/12 a fine giornata. Le schede per cucire restano in vendita (pagine a parte).
+  // Greta, 4/12: i prodotti con «sempre» nel catalogo (kit di furoshiki) restano in vendita anche dopo: la vetrina mostra la chiusura e sotto solo quelli.
+  // Sul PC (localhost) la chiusura si prova con ?prova-chiusura nell'indirizzo.
   var CHIUSURA = Date.parse('2026-12-11T00:00:00+01:00');
-  if (Date.now() >= CHIUSURA && location.hostname !== 'localhost') {
-    document.querySelectorAll('.filtri, #apri-carrello, #pezzo-aggiungi').forEach(function (el) { el.hidden = true; });
-    var finito = 'La vendita dei pezzi si è chiusa il <strong>10 dicembre</strong>. Grazie a chi ha scelto un pezzo di Repunto. Le <a href="' + (base || './') + 'schede-per-cucire">schede per cucire</a> restano sempre disponibili.';
-    if (pagina) { document.getElementById('pezzo-resta').innerHTML = finito; return; }
-    vetrina.innerHTML = '<p class="vetrina-chiusa">' + finito + '</p>';
-    return;
+  var chiuso = location.hostname !== 'localhost' ? Date.now() >= CHIUSURA : /prova-chiusura/.test(location.search);
+  var finito = 'La vendita dei pezzi si è chiusa il <strong>10 dicembre</strong>. Grazie a chi ha scelto un pezzo di Repunto. Le <a href="' + (base || './') + 'schede-per-cucire">schede per cucire</a> restano sempre disponibili.';
+  function chiudi(restano) {
+    document.querySelectorAll('.filtri' + (restano ? '' : ', #apri-carrello, #pezzo-aggiungi')).forEach(function (el) { el.hidden = true; el.style.display = 'none'; });
+    if (pagina) { document.getElementById('pezzo-aggiungi').hidden = true; document.getElementById('pezzo-resta').innerHTML = finito; return; }
+    var p = document.createElement('p'); p.className = 'vetrina-chiusa';
+    p.innerHTML = finito + (restano ? ' Restano in vendita i pacchetti regalo qui sotto.' : '');
+    vetrina.parentNode.insertBefore(p, vetrina);
+    if (!restano) vetrina.innerHTML = '';
   }
   fetch(base + 'negozio/catalogo.json', { cache: 'no-cache' })
     .then(function (r) { return r.json(); })
     .then(function (c) {
+      if (chiuso) {
+        c = c.filter(function (p) { return p.sempre; });
+        var restaQui = !pagina || c.some(function (p) { return p.n === +pagina.dataset.n; });
+        if (!restaQui) { chiudi(false); return; }
+        if (!pagina) chiudi(c.length > 0);
+        if (!c.length) return;
+      }
       catalogo = c; c.forEach(function (p) { perNumero[p.n] = p; });
       disegna(); disegnaPagina(); aggiorna();
       return pronto.then(function () { return fetch(NEGOZIO_API + '/disponibili', { cache: 'no-store' }); })
