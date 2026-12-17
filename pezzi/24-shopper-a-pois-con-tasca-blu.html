@@ -69,8 +69,8 @@ try { if (localStorage.getItem('repunto-cookie') === 'si') caricaStatistiche(); 
         <p class="prezzo">90 €</p>
         <p>Tessuto a pois con una tasca blu davanti. Foderata.</p>
         <p class="misure">Misure: Altezza 28 &#215; base 38 cm — manici 57 cm &#183; Foderata</p>
-        <p class="misure" id="pezzo-resta">Pezzo unico: ne esiste solo uno.</p>
-        <button class="btn" type="button" id="pezzo-aggiungi">Aggiungi al carrello</button>
+        <p class="misure" id="pezzo-resta">La vendita dei pezzi unici si è chiusa il 10 dicembre: questo pezzo non è più in vendita sul sito.</p>
+        <button class="btn" type="button" id="pezzo-aggiungi" hidden>Aggiungi al carrello</button>
         <p class="piccolo">Spedizione in tutta Italia entro 2 giorni lavorativi: 9 €, gratis da 60 €. Reso entro 14 giorni. <a href="../condizioni-di-vendita">Condizioni di vendita</a></p>
       </div>
     </div>
@@ -101,7 +101,7 @@ try { if (localStorage.getItem('repunto-cookie') === 'si') caricaStatistiche(); 
 
 <script src="../negozio/negozio.js"></script>
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Shopper a pois con tasca blu","description":"Tessuto a pois con una tasca blu davanti. Foderata.","sku":"pezzo-24","image":["https://repunto.it/img/negozio/24-c.jpg","https://repunto.it/img/negozio/24-2.jpg","https://repunto.it/img/negozio/24-3.jpg"],"brand":{"name":"Repunto","@type":"Brand"},"offers":{"@type":"Offer","price":"90.00","priceCurrency":"EUR","availability":"https://schema.org/InStock","url":"https://repunto.it/pezzi/24-shopper-a-pois-con-tasca-blu","itemCondition":"https://schema.org/NewCondition","shippingDetails":{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":"0","currency":"EUR"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"IT"},"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":0,"maxValue":2,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":3,"maxValue":4,"unitCode":"DAY"}}},"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"IT","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":14,"returnMethod":"https://schema.org/ReturnByMail","returnFees":"https://schema.org/ReturnShippingFees"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Shopper a pois con tasca blu","description":"Tessuto a pois con una tasca blu davanti. Foderata.","sku":"pezzo-24","image":["https://repunto.it/img/negozio/24-c.jpg","https://repunto.it/img/negozio/24-2.jpg","https://repunto.it/img/negozio/24-3.jpg"],"brand":{"name":"Repunto","@type":"Brand"},"offers":{"@type":"Offer","price":"90.00","priceCurrency":"EUR","availability":"https://schema.org/OutOfStock","url":"https://repunto.it/pezzi/24-shopper-a-pois-con-tasca-blu","itemCondition":"https://schema.org/NewCondition","shippingDetails":{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":"0","currency":"EUR"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"IT"},"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":0,"maxValue":2,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":3,"maxValue":4,"unitCode":"DAY"}}},"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"IT","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":14,"returnMethod":"https://schema.org/ReturnByMail","returnFees":"https://schema.org/ReturnShippingFees"}}}</script>
 </main>
 
 <footer class="piede">
