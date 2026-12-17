@@ -61,8 +61,8 @@ try { if (localStorage.getItem('repunto-cookie') === 'si') caricaStatistiche(); 
 <section class="apertura sola" style="padding-bottom:24px">
   <div class="wrap">
     <span class="etichetta">Negozio · pezzi unici</span>
-    <h1>Borse fatte a mano <em>e accessori, disponibili adesso</em></h1>
-    <p class="lead">Li creo a mano nel mio laboratorio, uno per uno, mescolando cucito e uncinetto, con tessuti e filati salvati dal macero. Ogni borsa esiste in un solo esemplare: quando è venduta, non torna.</p>
+    <h1>Borse fatte a mano <em>con tessuti recuperati</em></h1>
+    <p class="lead">Borse, bustine e accessori che creo a mano nel mio laboratorio in Sicilia, ai piedi dell'Etna, uno per uno, mescolando cucito e uncinetto, con tessuti e filati salvati dal macero. Ogni borsa esiste in un solo esemplare: quando è venduta, non torna.</p>
     <ul class="dati">
       <li><b>Spedizione</b> 9 €, gratis da 60 € in su</li>
       <li><b>Pagamento</b> carta, Apple Pay, Satispay e altri</li>
@@ -83,9 +83,18 @@ try { if (localStorage.getItem('repunto-cookie') === 'si') caricaStatistiche(); 
       <button type="button" data-cat="regali" aria-pressed="false">Pacchetti regalo</button>
     </div>
     <div class="vetrina" id="vetrina" aria-live="polite">
-      <p>Sto caricando i pezzi…</p>
+      <p class="vetrina-chiusa">La vendita dei pezzi unici si è chiusa il <strong>10 dicembre</strong>. Restano in vendita i prodotti qui sotto e le <a href="schede-per-cucire">schede per cucire</a>.</p><article class="pezzo"><a class="apri" href="pezzi/71-kit-di-3-furoshiki-in-cotone-riciclato"><img src="img/negozio/71-0.jpg" width="420" height="560" loading="lazy" alt="Kit di 3 furoshiki in cotone riciclato"></a><div class="info"><h3><a href="pezzi/71-kit-di-3-furoshiki-in-cotone-riciclato">Kit di 3 furoshiki in cotone riciclato</a></h3><span class="prezzo">30 €</span><span class="misura">52, 64 e 74 cm di lato</span></div></article>
     </div>
     <noscript><p>Per vedere i pezzi e comprarli serve JavaScript attivo nel browser. Se preferisci, <a href="contact">scrivimi</a>.</p></noscript>
+  </div>
+</section>
+
+<section>
+  <div class="wrap stretto">
+    <span class="etichetta">Come nascono</span>
+    <h2>Di cosa sono fatte le borse Repunto</h2>
+    <p>Le borse in tessuto le cucio con i campionari di tappezzeria: tessuti nuovi e di qualità, con cui le aziende presentano le loro collezioni e che poi dismettono. Le borse all'uncinetto le lavoro con filati di recupero, spesso più fili tenuti insieme in uno solo. Anche il pacco è di recupero: spedisco in un imballo di carta riciclata dai campionari di carta da parati.</p>
+    <p>Sono Greta Naselli, artista del tessile, e faccio ogni pezzo da sola, mescolando cucito e uncinetto. Per questo ogni borsa esiste in un solo esemplare. Se invece vuoi cucire tu, ci sono le <a href="schede-per-cucire">schede PDF per cucire a casa</a>.</p>
   </div>
 </section>
 
@@ -136,6 +145,8 @@ try { if (localStorage.getItem('repunto-cookie') === 'si') caricaStatistiche(); 
 </dialog>
 
 <script src="negozio/negozio.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"Pezzi fatti a mano in vendita da Repunto","numberOfItems":1,"itemListElement":[{"@type":"ListItem","position":1,"url":"https://repunto.it/pezzi/71-kit-di-3-furoshiki-in-cotone-riciclato","name":"Kit di 3 furoshiki in cotone riciclato"}]}</script>
+
 </main>
 
 <footer class="piede">
