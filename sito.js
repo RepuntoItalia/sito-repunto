@@ -147,20 +147,40 @@ var REPUNTO_EMAIL = 'repunto.studio@gmail.com';
   }
 })();
 
-// iscrizione alla newsletter (MailerLite, modulo «Iscrizione Sito Repunto», doppia conferma)
+// iscrizione alla newsletter (MailerLite, modulo «Iscrizione Sito Repunto», senza doppia conferma)
 // Ogni invio manda a Google Analytics l'evento «iscrizione_newsletter» con la pagina e il punto della pagina
 // (data-posizione sul modulo, altrimenti «apertura» per il primo e «fondo» per gli altri):
 // così si sa da dove arriva ogni iscritta, confrontando la data con MailerLite.
+// Difesa dai bot (22/12/2026, dopo le iscrizioni finte del 14 e 20/12 da server Vultr):
+// 1) l'indirizzo di MailerLite non sta più nelle pagine (niente «action» nei moduli): i programmi che leggono
+//    l'HTML e spediscono il modulo senza aprire la pagina non lo trovano;
+// 2) campo nascosto «sito_web»: le persone non lo vedono, i bot che riempiono tutto sì → invio scartato;
+// 3) invio entro 2 secondi dall'apertura della pagina → scartato (una persona non fa così in fretta).
+// Agli invii scartati il modulo risponde come se fosse andato bene, così il bot non capisce.
+var ML_ISCRIZIONE = 'https://assets.mailerlite.com/jsonp/1419613/forms/197850587236140136/subscribe';
+var aperturaPagina = Date.now();
 document.querySelectorAll('form.iscrizione').forEach(function (f, i) {
+  var trappola = document.createElement('div');
+  trappola.setAttribute('aria-hidden', 'true');
+  trappola.style.cssText = 'position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden';
+  trappola.innerHTML = '<label>Il tuo sito web <input type="text" name="sito_web" tabindex="-1" autocomplete="off"></label>';
+  f.appendChild(trappola);
   f.addEventListener('submit', function (e) {
     e.preventDefault();
     var btn = f.querySelector('button');
     btn.disabled = true;
+    var esca = f.querySelector('input[name="sito_web"]');
+    if ((esca && esca.value) || Date.now() - aperturaPagina < 2000) {
+      f.classList.add('inviato');
+      return;
+    }
     if (window.gtag) gtag('event', 'iscrizione_newsletter', {
       pagina: location.pathname,
       posizione: f.dataset.posizione || (i === 0 ? 'apertura' : 'fondo')
     });
-    fetch(f.action, { method: 'POST', body: new FormData(f), mode: 'no-cors' })
+    var dati = new FormData(f);
+    dati.delete('sito_web');
+    fetch(ML_ISCRIZIONE, { method: 'POST', body: dati, mode: 'no-cors' })
       .then(function () { f.classList.add('inviato'); })
       .catch(function () { btn.disabled = false; alert('Qualcosa non ha funzionato: riprova tra poco.'); });
   });
