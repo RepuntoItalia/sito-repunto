@@ -157,8 +157,17 @@ var REPUNTO_EMAIL = 'repunto.studio@gmail.com';
 // 2) campo nascosto «sito_web»: le persone non lo vedono, i bot che riempiono tutto sì → invio scartato;
 // 3) invio entro 2 secondi dall'apertura della pagina → scartato (una persona non fa così in fretta).
 // Agli invii scartati il modulo risponde come se fosse andato bene, così il bot non capisce.
-var ML_ISCRIZIONE = 'https://assets.mailerlite.com/jsonp/1419613/forms/197850587236140136/subscribe';
+// Dal 27/12/2026 (dopo altre 3 iscrizioni finte il 25/12, arrivate scrivendo direttamente a MailerLite):
+// il modulo non scrive più a MailerLite ma al Worker del negozio (/iscrizione), che fa i controlli dalla sua parte
+// (chiave a tempo chiesta all'apertura della pagina, campo nascosto, connessioni da server) e mette l'iscritta
+// nel gruppo «Newsletter Repunto». Il vecchio modulo MailerLite va spento subito dopo (vedi negozio/worker/worker.js).
+var ISCRIZIONE_API = 'https://repunto-negozio.repunto.workers.dev';
 var aperturaPagina = Date.now();
+var chiaveIscrizione = null;
+if (document.querySelector('form.iscrizione')) {
+  fetch(ISCRIZIONE_API + '/iscrizione-chiave').then(function (r) { return r.json(); })
+    .then(function (d) { chiaveIscrizione = d.chiave; }).catch(function () {});
+}
 document.querySelectorAll('form.iscrizione').forEach(function (f, i) {
   var trappola = document.createElement('div');
   trappola.setAttribute('aria-hidden', 'true');
@@ -178,11 +187,23 @@ document.querySelectorAll('form.iscrizione').forEach(function (f, i) {
       pagina: location.pathname,
       posizione: f.dataset.posizione || (i === 0 ? 'apertura' : 'fondo')
     });
-    var dati = new FormData(f);
-    dati.delete('sito_web');
-    fetch(ML_ISCRIZIONE, { method: 'POST', body: dati, mode: 'no-cors' })
+    var campo = f.querySelector('input[type="email"]');
+    var invia = function () {
+      return fetch(ISCRIZIONE_API + '/iscrizione', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: campo ? campo.value : '', chiave: chiaveIscrizione, sito_web: esca ? esca.value : '',
+          pagina: location.pathname, posizione: f.dataset.posizione || (i === 0 ? 'apertura' : 'fondo') })
+      }).then(function (r) { return r.json().then(function (d) { if (!r.ok) throw new Error(d.errore || 'errore'); return d; }); });
+    };
+    // se la chiave non è ancora arrivata (connessione lenta), la si chiede adesso
+    var pronta = chiaveIscrizione ? Promise.resolve() :
+      fetch(ISCRIZIONE_API + '/iscrizione-chiave').then(function (r) { return r.json(); }).then(function (d) { chiaveIscrizione = d.chiave; });
+    pronta.then(invia)
       .then(function () { f.classList.add('inviato'); })
-      .catch(function () { btn.disabled = false; alert('Qualcosa non ha funzionato: riprova tra poco.'); });
+      .catch(function (err) {
+        btn.disabled = false;
+        alert(err && err.message && err.message.indexOf('email') > -1 ? err.message : 'Qualcosa non ha funzionato: riprova tra poco.');
+      });
   });
 });
 
