@@ -192,7 +192,10 @@ document.querySelectorAll('form.iscrizione').forEach(function (f, i) {
       return fetch(ISCRIZIONE_API + '/iscrizione', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: campo ? campo.value : '', chiave: chiaveIscrizione, sito_web: esca ? esca.value : '',
-          pagina: location.pathname, posizione: f.dataset.posizione || (i === 0 ? 'apertura' : 'fondo') })
+          pagina: location.pathname, posizione: f.dataset.posizione || (i === 0 ? 'apertura' : 'fondo'),
+          // da dove è arrivata (31/12/2026): il sito di prima e l'eventuale utm_source del link.
+          // Niente cookie né memoria nel browser: sono solo dati mandati con il modulo, come l'indirizzo email.
+          provenienza: document.referrer || '', utm: (location.search.match(/[?&]utm_source=([^&]*)/) || [])[1] || '' })
       }).then(function (r) { return r.json().then(function (d) { if (!r.ok) throw new Error(d.errore || 'errore'); return d; }); });
     };
     // se la chiave non è ancora arrivata (connessione lenta), la si chiede adesso
